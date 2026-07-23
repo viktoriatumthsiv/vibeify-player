@@ -44,14 +44,9 @@ function App() {
         </div>
         <ul className="sidebar-menu">
           <li className="menu-item active">
-            <span className="icon">🏠</span> Головна
+            <span className="icon"></span> Головна
           </li>
-          <li className="menu-item">
-            <span className="icon">🔍</span> Пошук
-          </li>
-          <li className="menu-item">
-             <span className="icon">📚</span> Ваша бібліотека
-          </li>
+           
         </ul>
         <div className="status-pill online">
             <span className="status-dot"></span>
