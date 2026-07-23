@@ -1,0 +1,128 @@
+
+Entering npm script environment at location:
+C:\Users\Viktoria\Desktop\audio-player
+Type 'exit' or ^D when finished
+
+Microsoft Windows [Version 10.0.19043.2364]
+(c) Š®à¯®à æ?ï Œ ©ªà®á®äâ. “á? ¯à ¢  § å¨é¥­?.
+
+C:\Users\Viktoria\Desktop\audio-player>
+C:\Users\Viktoria\Desktop\audio-player>C:\Users\Viktoria\Desktop\audio-player>
+C:\Users\Viktoria\Desktop\audio-player>
+C:\Users\Viktoria\Desktop\audio-player>
+C:\Users\Viktoria\Desktop\audio-player>
+C:\Users\Viktoria\Desktop\audio-player>
+C:\Users\Viktoria\Desktop\audio-player>
+C:\Users\Viktoria\Desktop\audio-player>
+C:\Users\Viktoria\Desktop\audio-player>
+C:\Users\Viktoria\Desktop\audio-player>
+C:\Users\Viktoria\Desktop\audio-player>
+C:\Users\Viktoria\Desktop\audio-player>C:\Users\Viktoria\Desktop\audio-player>
+C:\Users\Viktoria\Desktop\audio-player>C:\Users\Viktoria\Desktop\audio-player>
+C:\Users\Viktoria\Desktop\audio-player>
+C:\Users\Viktoria\Desktop\audio-player>C:\Users\Viktoria\Desktop\audio-player>
+C:\Users\Viktoria\Desktop\audio-player>
+C:\Users\Viktoria\Desktop\audio-player>
+C:\Users\Viktoria\Desktop\audio-player>C:\Users\Viktoria\Desktop\audio-player>
+C:\Users\Viktoria\Desktop\audio-player>
+C:\Users\Viktoria\Desktop\audio-player>C:\Users\Viktoria\Desktop\audio-player>C:\Users\Viktoria\Desktop\audio-player>
+C:\Users\Viktoria\Desktop\audio-player>C:\Users\Viktoria\Desktop\audio-player>
+C:\Users\Viktoria\Desktop\audio-player>
+C:\Users\Viktoria\Desktop\audio-player>
+C:\Users\Viktoria\Desktop\audio-player>
+C:\Users\Viktoria\Desktop\audio-player>
+C:\Users\Viktoria\Desktop\audio-player>
+C:\Users\Viktoria\Desktop\audio-player>
+C:\Users\Viktoria\Desktop\audio-player>
+C:\Users\Viktoria\Desktop\audio-player>C:\Users\Viktoria\Desktop\audio-player>
+C:\Users\Viktoria\Desktop\audio-player>
+C:\Users\Viktoria\Desktop\audio-player>
+C:\Users\Viktoria\Desktop\audio-player>C:\Users\Viktoria\Desktop\audio-player>
+C:\Users\Viktoria\Desktop\audio-player>
+C:\Users\Viktoria\Desktop\audio-player>
+C:\Users\Viktoria\Desktop\audio-player>C:\Users\Viktoria\Desktop\audio-player>
+C:\Users\Viktoria\Desktop\audio-player>Unknown command: "error"
+
+To see a list of supported npm commands, run:
+  npm help
+
+C:\Users\Viktoria\Desktop\audio-player>Unknown command: "error"
+
+To see a list of supported npm commands, run:
+  npm help
+
+C:\Users\Viktoria\Desktop\audio-player>C:\Users\Viktoria\Desktop\audio-player>
+C:\Users\Viktoria\Desktop\audio-player>Terminate batch job (Y/N)? 
+C:\Users\Viktoria\Desktop\audio-player>
+
+C:\Users\Viktoria\Desktop\audio-player>
+C:\Users\Viktoria\Desktop\audio-player>
+C:\Users\Viktoria\Desktop\audio-player\client>
+C:\Users\Viktoria\Desktop\audio-player\client>
+C:\Users\Viktoria\Desktop\audio-player\client>
+C:\Users\Viktoria\Desktop\audio-player\client>C:\Users\Viktoria\Desktop\audio-player\client>C:\Users\Viktoria\Desktop\audio-player\client>
+C:\Users\Viktoria\Desktop\audio-player\client>
+C:\Users\Viktoria\Desktop\audio-player\client> Volume in drive C has no label.
+ Volume Serial Number is B8ED-8CFA
+
+ Directory of C:\Users\Viktoria\Desktop\audio-player\client
+
+09.07.2026  12:37    <DIR>          .
+09.07.2026  12:37    <DIR>          ..
+04.07.2026  14:24               253 .gitignore
+09.07.2026  12:37                 0 cd
+09.07.2026  12:28               568 eslint.config.js
+09.07.2026  12:28               358 index.html
+09.07.2026  12:28    <DIR>          node_modules
+09.07.2026  12:28            83ÿ436 package-lock.json
+09.07.2026  12:28               602 package.json
+09.07.2026  12:28    <DIR>          public
+09.07.2026  12:28             1ÿ027 README.md
+09.07.2026  12:33    <DIR>          src
+04.07.2026  14:24               161 vite.config.js
+               8 File(s)         86ÿ405 bytes
+               5 Dir(s)  141ÿ633ÿ847ÿ296 bytes free
+
+C:\Users\Viktoria\Desktop\audio-player\client>
+C:\Users\Viktoria\Desktop\audio-player\client>
+C:\Users\Viktoria\Desktop\audio-player\client>
+added 16 packages, and audited 181 packages in 1s
+
+41 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+C:\Users\Viktoria\Desktop\audio-player\client>
+> client@0.0.0 dev
+> vite
+
+Port 5173 is in use, trying another one...
+Port 5174 is in use, trying another one...
+
+  [32m[1mVITE[22m v8.1.4[39m  [2mready in [0m[1m247[22m[2m[0m ms[22m
+
+  [32mâžœ[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5175[22m/[39m
+[2m  [32mâžœ[39m  [1mNetwork[22m[2m: use [22m[1m--host[22m[2m to expose[22m
+[2m[32m  âžœ[39m[22m[2m  press [22m[1mh + enter[22m[2m to show help[22m
+Terminate batch job (Y/N)? 
+
+C:\Users\Viktoria\Desktop\audio-player\client>
+
+C:\Users\Viktoria\Desktop\audio-player\client>
+
+C:\Users\Viktoria\Desktop\audio-player\client>C:\Users\Viktoria\Desktop\audio-player\client>
+> client@0.0.0 dev
+> vite
+
+Port 5173 is in use, trying another one...
+
+  [32m[1mVITE[22m v8.1.4[39m  [2mready in [0m[1m232[22m[2m[0m ms[22m
+
+  [32mâžœ[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5174[22m/[39m
+[2m  [32mâžœ[39m  [1mNetwork[22m[2m: use [22m[1m--host[22m[2m to expose[22m
+[2m[32m  âžœ[39m[22m[2m  press [22m[1mh + enter[22m[2m to show help[22m
+[2m13:21:47[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.jsx, /src/index.css[22m
+[2m13:21:47[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.jsx, /src/index.css[22m
+[2m13:22:39[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.jsx, /src/index.css[22m
+Terminate batch job (Y/N)? Terminate batch job (Y/N)? 
