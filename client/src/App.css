@@ -1,55 +1,295 @@
-body { background: #0e0e0e; color: white; font-family: 'Inter', sans-serif; }
+/* Глобальні налаштування */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-.track-grid {
+body, html {
+  height: 100%;
+  font-family: 'Circular Std', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  background-color: #000000; /* Глибокий чорний фон */
+  color: #ffffff;
+  overflow: hidden;
+}
+
+/* Spotify Layout */
+.spotify-layout {
   display: flex;
-  flex-direction: column;  
-  gap: 15px;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* Sidebar (ліворуч) */
+.sidebar {
+  width: 260px;
+  background-color: #121212; /* Темно-сірий фон сайдбару */
+  display: flex;
+  flex-direction: column;
   padding: 20px;
-  max-width: 800px;  
-  margin: 0 auto;
+  gap: 30px;
 }
 
-.track-card {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 20px;
-  padding: 15px 25px; 
-  display: flex;
-  align-items: center;  
-  justify-content: space-between;  
-  transition: 0.3s;
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #1db954; /* Неоновий зелений Spotify */
 }
 
-.track-card:hover { background: rgba(255, 255, 255, 0.08); }
+.logo-icon {
+    font-size: 32px;
+}
 
- 
-.track-info {
+.sidebar-menu {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #b3b3b3;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 6px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.menu-item:hover {
+    background-color: #2a2a2a;
+    color: #ffffff;
+}
+
+.menu-item.active {
+    background-color: #2a2a2a;
+    color: #ffffff;
+}
+
+.status-pill {
+    margin-top: auto; /* Притискає донизу */
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,0,0,0.4);
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    color: #b3b3b3;
+    width: fit-content;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #555;
+}
+
+.status-pill.online .status-dot {
+    background-color: #1ed760; /* Яскравий зелений онлайн */
+    box-shadow: 0 0 10px #1ed760;
+}
+
+
+/* Main Content (праворуч) */
+.main-content {
+  flex: 1;
+  background: linear-gradient(to bottom, #2a2a2a, #121212); /* Градієнт фону контенту */
+  overflow-y: auto; /* Дозволяє скролити контент */
+  padding: 30px;
   display: flex;
   flex-direction: column;
 }
 
- 
-.controls {
+.content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #000;
+    padding: 5px 10px 5px 5px;
+    border-radius: 20px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.user-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #1db954;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: #000;
+}
+
+/* Empty State */
+.empty-state.spotify-style {
+  flex: 1;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 20px;
+  justify-content: center;
+  text-align: center;
+  color: #b3b3b3;
+  gap: 10px;
 }
 
-.delete-btn {
-  background: rgba(255, 50, 50, 0.1);
-  color: #ff5050;
-  border: none;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
+.empty-emoji {
+    font-size: 100px;
+    margin-bottom: 20px;
+}
+
+/* Tracks Grid (сітка карток) */
+.tracks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); /* Адаптивна сітка */
+  gap: 24px;
+}
+
+/* Track Card (модна картка) */
+.track-card.spotify-card {
+  background-color: #181818;
+  border-radius: 8px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  transition: background-color 0.3s;
   cursor: pointer;
+  position: relative;
+  overflow: hidden;
 }
 
-.player-button {
-  background: #1DB954;
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  border: none;
-  font-size: 20px;
-} 
+.track-card.spotify-card:hover {
+  background-color: #282828;
+}
+
+.card-image {
+    width: 100%;
+    aspect-ratio: 1/1; /* Робить зображення квадратним */
+    background-color: #333;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-image .type-icon {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: rgba(0,0,0,0.6);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    color: #1db954;
+}
+
+.delete-card-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #ff4d4d;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    font-size: 14px;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.track-card.spotify-card:hover .delete-card-btn {
+    opacity: 1;
+}
+
+.card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.card-title {
+    font-size: 16px;
+    font-weight: bold;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #ffffff;
+}
+
+.card-subtitle {
+    font-size: 14px;
+    color: #b3b3b3;
+}
+
+.card-date {
+    font-size: 12px;
+    color: #555;
+}
+
+.card-player {
+    margin-top: auto;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mini-audio-player {
+    width: 100%;
+    height: 36px;
+    border-radius: 20px;
+    outline: none;
+}
+
+.mini-audio-player::-webkit-media-controls-panel {
+  background-color: #2a2a2a;
+}
+.mini-audio-player::-webkit-media-controls-current-time-display,
+.mini-audio-player::-webkit-media-controls-time-remaining-display {
+  color: #fff;
+}
+
+.youtube-link {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background-color: #ff0000;
+    color: #fff;
+    text-decoration: none;
+    padding: 10px;
+    border-radius: 20px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.youtube-link:hover {
+    background-color: #cc0000;
+}
