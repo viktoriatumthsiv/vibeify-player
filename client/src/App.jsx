@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import axios from 'axios';
 import "./App.css";
 
+// Твій бекенд на Render
 const API_URL = 'https://vibeify-player.onrender.com';
 
 function App() {
@@ -10,60 +11,94 @@ function App() {
   const fetchTracks = async () => {
     try {
       const res = await axios.get(`${API_URL}/tracks`);
-      setTracks(res.data);
-    } catch (err) { 
-      console.error("Помилка завантаження треків:", err); 
-    }
-  };
-  
-  const deleteTrack = async (id) => {
-    try {
-      await axios.delete(`${API_URL}/tracks/${id}`);
-      fetchTracks();
-    } catch (err) { 
-      console.error("Помилка видалення треку:", err); 
+      // Сортуємо треки від нових до старих
+      const sortedTracks = res.data.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+      setTracks(sortedTracks);
+    } catch (err) {
+      console.error("Помилка завантаження треків:", err);
     }
   };
 
+  const deleteTrack = async (id) => {
+    try {
+      await axios.delete(`${API_URL}/tracks/${id}`);
+      fetchTracks(); // Оновлюємо список після видалення
+    } catch (err) {
+      console.error("Помилка видалення треку:", err);
+      alert('Не вдалося видалити трек. Спробуй пізніше.');
+    }
+  };
+
+  // Автоматичне оновлення списку кожні 5 секунд
   useEffect(() => {
     fetchTracks();
-    const interval = setInterval(fetchTracks, 3000);
+    const interval = setInterval(fetchTracks, 5000);
     return () => clearInterval(interval);
   }, []);
 
   return (
-    <div style={{ padding: '20px', maxWidth: '600px', margin: '0 auto', color: '#fff', fontFamily: 'sans-serif' }}>
-      <h1 style={{ textAlign: 'center', marginBottom: '20px' }}>Ваша музика</h1>
-      <div>
-        {tracks.map((track) => {
-          const trackId = track.id;
+    <div className="app-container">
+      <header className="app-header">
+        <div className="logo-container">
+          <span className="logo-icon">♪</span>
+          <h1 className="logo-text">Vibeify Player</h1>
+        </div>
+        <div className="header-status">
+            <span className="status-dot online"></span>
+            <span className="status-text">Online</span>
+        </div>
+      </header>
 
-          return (
-            <div key={trackId} style={{ marginBottom: '15px', padding: '15px', background: '#1e1e1e', borderRadius: '10px' }}>
-              <div style={{ marginBottom: '10px' }}>
-                <h3 style={{ margin: '0 0 5px 0' }}>{track.title}</h3>
-                <p style={{ margin: 0, color: '#aaa', fontSize: '12px' }}>Тип: {track.type}</p>
-              </div>
+      <div className="main-content">
+        {tracks.length === 0 ? (
+          <div className="empty-state">
+            <p className="empty-emoji">🎧</p>
+            <h2 className="empty-title">Тут поки пусто</h2>
+            <p className="empty-subtitle">Надішли посилання на треки або відео через нашого <b>Telegram-бота</b>, щоб вони з'явилися у твоїй колекції.</p>
+          </div>
+        ) : (
+          <div className="tracks-list">
+            {tracks.map((track) => {
+              const trackId = track.id || track._id; // Залежить від структури БД (mongoose зазвичай _id)
+              const formattedDate = new Date(track.createdAt).toLocaleDateString('uk-UA', {
+                  day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit'
+              });
 
-              <div style={{ marginBottom: '10px' }}>
-                {track.type === 'youtube' ? (
-                  <a href={track.url} target="_blank" rel="noopener noreferrer" style={{ color: '#4da6ff' }}>
-                    ▶ Відкрити YouTube відео
-                  </a>
-                ) : (
-                  <audio controls src={track.url} style={{ width: '100%' }} />
-                )}
-              </div>
+              return (
+                <div key={trackId} className="track-card">
+                  <div className="track-info">
+                    <div className="info-header">
+                       <h3 className="track-title">{track.title}</h3>
+                       <span className={`track-badge ${track.type}`}>{track.type}</span>
+                    </div>
+                    <div className="track-meta">
+                        <span className="track-date">Додано: {formattedDate}</span>
+                        {track.duration && <span className="track-duration">• {track.duration}</span>}
+                    </div>
+                  </div>
 
-              <button 
-                onClick={() => deleteTrack(trackId)} 
-                style={{ background: '#ff4d4d', color: '#fff', border: 'none', padding: '6px 12px', borderRadius: '5px', cursor: 'pointer' }}
-              >
-                Видалити ✕
-              </button>
-            </div>
-          );
-        })}
+                  <div className="track-controls">
+                    {track.type === 'youtube' ? (
+                      <a href={track.url} target="_blank" rel="noopener noreferrer" className="media-link youtube-btn">
+                        ▶ Відкрити на YouTube
+                      </a>
+                    ) : (
+                      <audio controls src={track.url} className="media-player" preload="metadata"/>
+                    )}
+
+                    <button
+                      onClick={() => deleteTrack(trackId)}
+                      className="delete-btn"
+                      title="Видалити трек"
+                    >
+                      ✕
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
       </div>
     </div>
   );
